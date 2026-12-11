@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #070b12;
+}
+
+* {
+  scrollbar-color: #1f2a3d #0a0f1a;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2a3d;
+  border-radius: 4px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+
+html, body { min-height: 100%; width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; padding-bottom: env(safe-area-inset-bottom); }
+button, select, input { touch-action: manipulation; }
+@media (max-width: 640px) {
+  [data-mobile-scroll] { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

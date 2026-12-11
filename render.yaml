@@ -1,0 +1,23 @@
+databases:
+  - name: dynamic-engine-db
+    databaseName: dynamic_engine
+    user: dynamic_engine
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: dynamic-engine
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dynamic-engine-db
+          property: connectionString
+      - key: ENGINE_SESSION_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
